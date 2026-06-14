@@ -1,0 +1,393 @@
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eleanor Vane — Author</title>
+  <meta name="description" content="Eleanor Vane — Gothic and dark literary fiction. Three novels. A city in perpetual fog. A sea with no bottom." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" />
+
+  <!-- React + ReactDOM + Babel (transpiles JSX in-browser) -->
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #08080E; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    /* ── DATA ── */
+
+    const BIO = [
+      "Eleanor Vane writes gothic and dark literary fiction set in worlds that feel historical — but aren't quite. Her work is preoccupied with archives, coastlines, manuscripts, and the things people believe in order to survive.",
+      "She holds a degree in Comparative Literature from the University of Edinburgh and a graduate certificate she never mentions from a programme she attended for one semester before the archive she was researching burned down. She considers this formative.",
+      "Her debut, The Silver Meridian, was longlisted for the Saltire Society Literary Award and translated into six languages. Echoes in the Deep won the 2023 World Fantasy Award for Best Novel. The Raven's Covenant is her most recent.",
+      "She lives in Edinburgh with two cats, one of whom is named after a historical figure she'd rather not discuss at readings.",
+    ];
+
+    const AWARDS = [
+      "2023 World Fantasy Award — Best Novel (Echoes in the Deep)",
+      "2021 Saltire Society Literary Award — Longlist (The Silver Meridian)",
+      "2024 British Fantasy Award — Shortlist (The Raven's Covenant)",
+    ];
+
+    const BOOKS = [
+      {
+        id: 1, title: "The Raven's Covenant", year: 2024, genre: "Gothic Fiction",
+        coverGradient: "linear-gradient(160deg, #1c0b30 0%, #280d38 55%, #080410 100%)",
+        glyph: "✦", accent: "#9B5CF6",
+        synopsis: "In the shadow-drenched city of Morrowick, archivist Selene Voss discovers a centuries-old pact between the city's founders and something ancient beneath the cobblestones. As the covenant unravels, so does the boundary between the living and the forgotten dead. Poe reimagined by Le Guin.",
+        pages: 384,
+        themes: ["Gothic Atmosphere", "Ancient Magic", "Loss & Grief", "Hidden History"],
+        characters: [
+          { name: "Selene Voss", role: "City Archivist — Protagonist", desc: "Meticulous, obsessive, haunted by her mother's disappearance. She would rather face ancient horrors than confront her own past." },
+          { name: "Lord Cavendish", role: "The Last Signatory", desc: "The final soul bound by the Covenant, who traded humanity for centuries of borrowed time. More pathetic than monstrous — more lonely than evil." },
+          { name: "Mara Dusk", role: "Street Medium — Ally", desc: "She trades in whispers from the dead, for the right price. Her loyalty is genuine; her pricing is not." },
+        ],
+        world: [
+          { label: "Setting", value: "Morrowick — a Victorian-era port city perpetually veiled in sea fog" },
+          { label: "Magic System", value: "Debt magic: every supernatural act borrows from the practitioner's remaining lifespan" },
+          { label: "Central Tension", value: "The Covenant promised peace. It never promised survival." },
+        ],
+        reviewQuote: "A gothic triumph... eerie and devastating in equal measure.",
+        reviewSource: "The Literary Chronicle",
+      },
+      {
+        id: 2, title: "Echoes in the Deep", year: 2022, genre: "Dark Fantasy",
+        coverGradient: "linear-gradient(160deg, #050f22 0%, #081a35 55%, #020710 100%)",
+        glyph: "◈", accent: "#22D3EE",
+        synopsis: "Two scholars chart the unmappable Hollow Sea — a body of water with no known bottom, which has a habit of returning things that were never lost there. Their expedition dismantles everything they believe about the world's origins, and about each other. A meditation on knowledge and what lies beneath belief.",
+        pages: 441,
+        themes: ["Exploration", "Cosmic Mystery", "Partnership", "Truth vs. Belief"],
+        characters: [
+          { name: "Dr. Finn Abara", role: "Marine Cartographer", desc: "Pragmatic and brilliant, he measures the world to feel safe in it. The Hollow Sea is the first thing that has refused to be measured." },
+          { name: "Isolde Crane", role: "Mythological Scholar", desc: "She believes maps lie — that the truth lives in the stories people tell about places, not the coordinates they assign them." },
+          { name: "The Pilot", role: "Enigmatic Navigator", desc: "A woman who has navigated the Hollow Sea longer than she should have been alive. She volunteers nothing and observes everything." },
+        ],
+        world: [
+          { label: "Setting", value: "The Hollow Sea — a vast, impossible ocean at the edge of a secondary world" },
+          { label: "Central Mystery", value: "The sea is not a body of water. It is a threshold." },
+          { label: "Narrative Style", value: "Dual POV through a mix of journal entries, letters, and direct prose" },
+        ],
+        reviewQuote: "Stunning and unnerving. Like Annihilation, rewritten by someone who has actually read the sea.",
+        reviewSource: "Dark Pages Review",
+      },
+      {
+        id: 3, title: "The Silver Meridian", year: 2020, genre: "Historical Fantasy",
+        coverGradient: "linear-gradient(160deg, #0c1c08 0%, #172c10 55%, #060c04 100%)",
+        glyph: "⟡", accent: "#4ADE80",
+        synopsis: "Prague, 1618. A disgraced alchemist and a meticulous Jewish scholar race to decode a manuscript that predicts the coming war — and holds a formula that could end it, or accelerate it. History is watching. The manuscript is not what either of them expected. A novel about the violence done by certainty.",
+        pages: 312,
+        themes: ["Historical Intrigue", "Faith & Doubt", "Collaboration", "Power of Knowledge"],
+        characters: [
+          { name: "Matthias Sabel", role: "Disgraced Alchemist", desc: "Once lauded, now scraping for coin. His brilliance is matched only by his willingness to compromise it. He believes in the work. He believes in himself less." },
+          { name: "Miriam Levi", role: "Kabbalistic Scholar", desc: "Precise, circumspect, and far better at reading people than Matthias will ever be. She agreed to work with him because the manuscript left her no choice." },
+        ],
+        world: [
+          { label: "Setting", value: "Historical Prague, 1618 — on the eve of the Thirty Years' War" },
+          { label: "Fantasy Element", value: "A single manuscript that seems to rewrite itself in response to being read" },
+          { label: "Research", value: "Three years of archival study into Rudolphine Prague, Jewish intellectual life, and proto-science" },
+        ],
+        reviewQuote: "Meticulous and quietly devastating... The Silver Meridian earns every page.",
+        reviewSource: "Historical Fiction Journal",
+      },
+    ];
+
+    const POSTS = [
+      { id: 1, featured: true,  title: "On Writing Darkness Without Losing the Light",      date: "May 28, 2025",      category: "Craft",           readTime: "6 min read", excerpt: "Every gothic novel I've written has asked the same question: how dark is too dark? The answer lives not in the plot but in the characters — in what they still reach toward, even as the story closes in." },
+      { id: 2, featured: false, title: "The Research Behind The Silver Meridian",            date: "March 14, 2025",    category: "Behind the Books", readTime: "8 min read", excerpt: "Three years of research went into 312 pages. Here's what made it to the page, what didn't, and the discovery in a Prague archive that changed the ending entirely." },
+      { id: 3, featured: false, title: "World-Building the Hollow Sea: A Map with No Legend", date: "January 9, 2025",  category: "World-Building",  readTime: "5 min read", excerpt: "I knew I needed a sea that defied cartography from the first line of the novel. It took four full drafts to understand what it actually was — and what it wanted to say." },
+      { id: 4, featured: false, title: "Characters Who Earn Their Flaws",                    date: "November 3, 2024", category: "Craft",           readTime: "7 min read", excerpt: "A character flaw that exists only to create plot problems isn't a flaw — it's a mechanism. The difference separates characters we tolerate from ones we follow anywhere." },
+    ];
+
+    const C = {
+      bg:"#08080E", bgAlt:"#0D0D1A", card:"#101020", border:"#1A1A30",
+      gold:"#C9A050", goldHi:"#E0B870", text:"#EDE6D8", muted:"#7A7A98",
+      dim:"#4A4A65", deep:"#282840"
+    };
+
+    /* ── COMPONENT ── */
+
+    function AuthorWebsite() {
+      const [book, setBook]         = useState(null);
+      const [tab, setTab]           = useState("synopsis");
+      const [scrolled, setScrolled] = useState(false);
+
+      useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 60);
+        window.addEventListener("scroll", onScroll);
+        return () => window.removeEventListener("scroll", onScroll);
+      }, []);
+
+      useEffect(() => {
+        document.body.style.overflow = book ? "hidden" : "";
+        return () => { document.body.style.overflow = ""; };
+      }, [book]);
+
+      const go       = (id) => document.getElementById(id)?.scrollIntoView({ behavior:"smooth" });
+      const featured = POSTS.find(p => p.featured);
+      const others   = POSTS.filter(p => !p.featured);
+
+      return (
+        <div style={{ fontFamily:"'Lora',serif", background:C.bg, color:C.text, minHeight:"100vh", overflowX:"hidden" }}>
+          <style>{`
+            html{scroll-behavior:smooth}
+            ::selection{background:rgba(201,160,80,.18)}
+            ::-webkit-scrollbar{width:5px}
+            ::-webkit-scrollbar-track{background:${C.bg}}
+            ::-webkit-scrollbar-thumb{background:${C.deep};border-radius:3px}
+            @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+            @keyframes slideInR{from{transform:translateX(100%)}to{transform:translateX(0)}}
+            @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+            .lnk{font-family:'Inter',sans-serif;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;color:${C.dim};cursor:pointer;position:relative;padding-bottom:2px;transition:color .2s}
+            .lnk::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:${C.gold};transition:width .25s}
+            .lnk:hover{color:${C.text}}
+            .lnk:hover::after{width:100%}
+            .bk{cursor:pointer;transition:transform .3s,box-shadow .3s}
+            .bk:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,.65)}
+            .bg{cursor:pointer;transition:background .2s}
+            .bg:hover{background:#131325!important}
+            .btn-g{cursor:pointer;background:${C.gold};border:none;color:#08080E;font-family:'Inter',sans-serif;font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:background .2s,transform .2s}
+            .btn-g:hover{background:${C.goldHi};transform:translateY(-1px)}
+            .btn-o{cursor:pointer;background:transparent;border:1px solid ${C.deep};color:${C.muted};font-family:'Inter',sans-serif;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:all .2s}
+            .btn-o:hover{border-color:${C.gold};color:${C.gold};background:rgba(201,160,80,.07)}
+            .tab{cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:all .2s}
+            .cc{transition:border-color .2s}
+            .cc:hover{border-color:rgba(201,160,80,.28)!important}
+            .sl{cursor:pointer;transition:color .2s}
+            .sl:hover{color:${C.gold}!important}
+            input[type=email]:focus{outline:none;border-color:${C.gold}!important}
+          `}</style>
+
+          {/* NAV */}
+          <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:100, height:64, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 52px", background:scrolled?"rgba(8,8,14,.96)":"transparent", backdropFilter:scrolled?"blur(16px)":"none", borderBottom:scrolled?`1px solid ${C.border}`:"none", transition:"all .4s" }}>
+            <span onClick={() => go("hero")} style={{ fontFamily:"'Playfair Display',serif", fontSize:"1.1rem", color:C.text, cursor:"pointer" }}>Eleanor Vane</span>
+            <div style={{ display:"flex", gap:36 }}>
+              {[["Books","books"],["Blog","blog"],["About","about"],["Contact","contact"]].map(([l,id]) => (
+                <span key={id} className="lnk" onClick={() => go(id)}>{l}</span>
+              ))}
+            </div>
+          </nav>
+
+          {/* HERO */}
+          <section id="hero" style={{ minHeight:"100vh", display:"flex", flexDirection:"column", justifyContent:"center", padding:"80px 52px 60px", position:"relative", overflow:"hidden" }}>
+            <div style={{ position:"absolute", inset:0, pointerEvents:"none", background:"radial-gradient(ellipse 65% 55% at 42% 55%, rgba(45,28,92,.32) 0%, transparent 65%)" }} />
+            <div style={{ position:"absolute", top:108, left:52, right:52, height:1, background:"linear-gradient(90deg, transparent, rgba(201,160,80,.2), transparent)" }} />
+            <div style={{ maxWidth:860, animation:"fadeUp 1.2s ease both" }}>
+              <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".68rem", letterSpacing:".22em", textTransform:"uppercase", color:C.gold, marginBottom:28 }}>
+                Edinburgh · Gothic &amp; Dark Literary Fiction
+              </div>
+              <h1 style={{ fontFamily:"'Playfair Display',serif", fontSize:"clamp(3.5rem,10vw,7.5rem)", fontWeight:700, lineHeight:1.03, color:C.text, marginBottom:36, letterSpacing:"-.02em" }}>
+                Eleanor<br /><em style={{ color:C.gold, fontStyle:"italic" }}>Vane</em>
+              </h1>
+              <p style={{ fontFamily:"'Lora',serif", fontSize:"clamp(.95rem,1.8vw,1.15rem)", lineHeight:1.85, color:C.muted, maxWidth:540, marginBottom:52 }}>
+                Writer of the dark, the strange, and the stubbornly human. Three novels. A city in perpetual fog. A sea with no bottom. A manuscript that rewrites itself.
+              </p>
+              <div style={{ display:"flex", gap:14, flexWrap:"wrap" }}>
+                <button className="btn-g" style={{ padding:"14px 32px" }} onClick={() => go("books")}>Explore Books</button>
+                <button className="btn-o" style={{ padding:"14px 32px" }} onClick={() => go("blog")}>Read the Blog</button>
+              </div>
+            </div>
+            <div style={{ position:"absolute", right:-20, top:"50%", transform:"translateY(-50%)", fontFamily:"'Playfair Display',serif", fontSize:"clamp(160px,28vw,360px)", fontWeight:700, color:"rgba(201,160,80,.03)", lineHeight:1, userSelect:"none", pointerEvents:"none" }}>EV</div>
+            <div style={{ position:"absolute", bottom:40, left:52, display:"flex", alignItems:"center", gap:12, color:C.deep, fontFamily:"'Inter',sans-serif", fontSize:".65rem", letterSpacing:".18em", textTransform:"uppercase" }}>
+              <div style={{ width:38, height:1, background:C.deep }} /> Scroll
+            </div>
+          </section>
+
+          {/* BOOKS */}
+          <section id="books" style={{ padding:"100px 52px", background:C.bgAlt }}>
+            <div style={{ maxWidth:1100, margin:"0 auto" }}>
+              <div style={{ marginBottom:56 }}>
+                <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".68rem", letterSpacing:".22em", textTransform:"uppercase", color:C.gold, marginBottom:10 }}>Published Works</div>
+                <h2 style={{ fontFamily:"'Playfair Display',serif", fontSize:"clamp(2rem,5vw,3rem)", fontWeight:700, color:C.text }}>The Books</h2>
+                <div style={{ width:46, height:2, background:C.gold, marginTop:18 }} />
+              </div>
+              <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))", gap:30 }}>
+                {BOOKS.map(b => (
+                  <div key={b.id} className="bk" onClick={() => { setBook(b); setTab("synopsis"); }} style={{ borderRadius:3, overflow:"hidden", background:C.card, border:`1px solid ${C.border}` }}>
+                    <div style={{ height:295, background:b.coverGradient, display:"flex", flexDirection:"column", justifyContent:"flex-end", padding:26, position:"relative" }}>
+                      <div style={{ position:"absolute", top:20, right:22, fontSize:"2rem", color:b.accent, opacity:.52 }}>{b.glyph}</div>
+                      <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".18em", textTransform:"uppercase", color:b.accent, marginBottom:8, opacity:.88 }}>{b.genre}</div>
+                      <h3 style={{ fontFamily:"'Playfair Display',serif", fontSize:"1.3rem", fontWeight:700, color:C.text, lineHeight:1.28 }}>{b.title}</h3>
+                      <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".66rem", color:C.dim, marginTop:8 }}>{b.year} · {b.pages} pages</div>
+                    </div>
+                    <div style={{ padding:"17px 24px", display:"flex", justifyContent:"space-between", alignItems:"center", gap:10 }}>
+                      <div style={{ fontFamily:"'Lora',serif", fontSize:".8rem", color:C.dim, fontStyle:"italic", lineHeight:1.5, flex:1 }}>"{b.reviewQuote}"</div>
+                      <div style={{ color:C.gold, fontFamily:"'Inter',sans-serif", fontSize:".72rem", flexShrink:0 }}>View →</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* BOOK PANEL */}
+          {book && (
+            <div style={{ position:"fixed", inset:0, zIndex:200, display:"flex", animation:"fadeIn .2s ease" }}>
+              <div onClick={() => setBook(null)} style={{ flex:1, background:"rgba(0,0,0,.72)", backdropFilter:"blur(8px)", cursor:"pointer" }} />
+              <div style={{ width:"min(600px,100%)", background:C.card, borderLeft:`1px solid ${C.border}`, display:"flex", flexDirection:"column", height:"100vh", animation:"slideInR .3s ease", overflow:"hidden" }}>
+                <div style={{ flexShrink:0, padding:"30px 32px 24px", background:book.coverGradient, position:"relative" }}>
+                  <button onClick={() => setBook(null)} style={{ position:"absolute", top:18, right:18, background:"rgba(255,255,255,.13)", border:"none", color:C.text, width:34, height:34, borderRadius:"50%", cursor:"pointer", fontSize:"1rem", display:"flex", alignItems:"center", justifyContent:"center" }}>✕</button>
+                  <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".18em", textTransform:"uppercase", color:book.accent, marginBottom:10 }}>{book.genre} · {book.year}</div>
+                  <h2 style={{ fontFamily:"'Playfair Display',serif", fontSize:"1.85rem", fontWeight:700, color:C.text, lineHeight:1.2, paddingRight:42 }}>{book.title}</h2>
+                  <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".66rem", color:C.dim, marginTop:8 }}>Eleanor Vane · {book.pages} pages</div>
+                </div>
+                <div style={{ flexShrink:0, display:"flex", borderBottom:`1px solid ${C.border}`, background:C.card }}>
+                  {[["Synopsis","synopsis"],["Characters","characters"],["World","world"]].map(([l,t]) => (
+                    <button key={t} className="tab" onClick={() => setTab(t)} style={{ padding:"14px 26px", color:tab===t?C.gold:C.dim, borderBottom:tab===t?`2px solid ${C.gold}`:"2px solid transparent" }}>{l}</button>
+                  ))}
+                </div>
+                <div style={{ flex:1, overflowY:"auto", padding:32 }}>
+                  {tab === "synopsis" && <>
+                    <p style={{ fontFamily:"'Lora',serif", lineHeight:1.9, color:"#C2BAAA", fontSize:".97rem", marginBottom:28 }}>{book.synopsis}</p>
+                    <div style={{ marginBottom:24 }}>
+                      <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".18em", textTransform:"uppercase", color:C.dim, marginBottom:12 }}>Themes</div>
+                      <div style={{ display:"flex", flexWrap:"wrap", gap:8 }}>
+                        {book.themes.map(t => <span key={t} style={{ background:"rgba(201,160,80,.07)", border:"1px solid rgba(201,160,80,.18)", color:"#A09060", padding:"5px 14px", fontFamily:"'Inter',sans-serif", fontSize:".7rem", borderRadius:2 }}>{t}</span>)}
+                      </div>
+                    </div>
+                    <blockquote style={{ borderLeft:`3px solid ${book.accent}`, paddingLeft:20, marginTop:28, color:C.dim, fontFamily:"'Lora',serif", fontSize:".875rem", fontStyle:"italic", lineHeight:1.75 }}>
+                      "{book.reviewQuote}" — {book.reviewSource}
+                    </blockquote>
+                  </>}
+                  {tab === "characters" && (
+                    <div style={{ display:"flex", flexDirection:"column", gap:18 }}>
+                      {book.characters.map(ch => (
+                        <div key={ch.name} className="cc" style={{ padding:"20px 22px", background:C.bgAlt, border:`1px solid ${C.border}`, borderRadius:3 }}>
+                          <div style={{ fontFamily:"'Playfair Display',serif", fontSize:"1.05rem", fontWeight:600, color:C.text, marginBottom:4 }}>{ch.name}</div>
+                          <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".12em", textTransform:"uppercase", color:book.accent, marginBottom:10 }}>{ch.role}</div>
+                          <p style={{ fontFamily:"'Lora',serif", fontSize:".875rem", color:C.muted, lineHeight:1.75 }}>{ch.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {tab === "world" && (
+                    <div>
+                      {book.world.map((item, i) => (
+                        <div key={item.label} style={{ padding:"22px 0", borderBottom:i < book.world.length-1?`1px solid ${C.border}`:"none" }}>
+                          <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".18em", textTransform:"uppercase", color:C.dim, marginBottom:8 }}>{item.label}</div>
+                          <p style={{ fontFamily:"'Lora',serif", fontSize:".95rem", color:"#C2BAAA", lineHeight:1.8 }}>{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* BLOG */}
+          <section id="blog" style={{ padding:"100px 52px", background:C.bg }}>
+            <div style={{ maxWidth:1100, margin:"0 auto" }}>
+              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-end", marginBottom:56 }}>
+                <div>
+                  <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".68rem", letterSpacing:".22em", textTransform:"uppercase", color:C.gold, marginBottom:10 }}>Writing &amp; Thinking</div>
+                  <h2 style={{ fontFamily:"'Playfair Display',serif", fontSize:"clamp(2rem,5vw,3rem)", fontWeight:700, color:C.text }}>The Blog</h2>
+                  <div style={{ width:46, height:2, background:C.gold, marginTop:18 }} />
+                </div>
+                <span className="sl" style={{ fontFamily:"'Inter',sans-serif", fontSize:".72rem", letterSpacing:".1em", textTransform:"uppercase", color:C.dim }}>All Posts →</span>
+              </div>
+              {featured && (
+                <div className="bg" style={{ background:C.card, border:`1px solid ${C.border}`, borderRadius:3, marginBottom:28, display:"grid", gridTemplateColumns:"260px 1fr", overflow:"hidden" }}>
+                  <div style={{ background:"linear-gradient(160deg, #191930 0%, #0e0e20 100%)", display:"flex", alignItems:"center", justifyContent:"center", position:"relative", minHeight:200 }}>
+                    <div style={{ position:"absolute", top:16, left:16, fontFamily:"'Inter',sans-serif", fontSize:".6rem", letterSpacing:".15em", textTransform:"uppercase", color:C.gold, background:"rgba(201,160,80,.1)", padding:"4px 10px", borderRadius:2 }}>Featured</div>
+                    <div style={{ fontFamily:"'Playfair Display',serif", fontSize:"4rem", color:"rgba(201,160,80,.1)" }}>✦</div>
+                  </div>
+                  <div style={{ padding:"36px 40px" }}>
+                    <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".18em", textTransform:"uppercase", color:C.gold, marginBottom:14 }}>{featured.category} · {featured.date}</div>
+                    <h3 style={{ fontFamily:"'Playfair Display',serif", fontSize:"1.55rem", fontWeight:700, color:C.text, lineHeight:1.3, marginBottom:14 }}>{featured.title}</h3>
+                    <p style={{ fontFamily:"'Lora',serif", fontSize:".92rem", color:C.muted, lineHeight:1.85, marginBottom:26 }}>{featured.excerpt}</p>
+                    <div style={{ display:"flex", alignItems:"center", gap:20 }}>
+                      <span className="sl" style={{ color:C.gold, fontFamily:"'Inter',sans-serif", fontSize:".72rem", letterSpacing:".08em", textTransform:"uppercase" }}>Read More →</span>
+                      <span style={{ color:C.deep, fontFamily:"'Inter',sans-serif", fontSize:".7rem" }}>{featured.readTime}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))", gap:22 }}>
+                {others.map(p => (
+                  <div key={p.id} className="bg" style={{ background:C.card, border:`1px solid ${C.border}`, borderRadius:3, padding:26 }}>
+                    <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".15em", textTransform:"uppercase", color:C.dim, marginBottom:12 }}>{p.category} · {p.date}</div>
+                    <h3 style={{ fontFamily:"'Playfair Display',serif", fontSize:"1.1rem", fontWeight:600, color:C.text, lineHeight:1.38, marginBottom:12 }}>{p.title}</h3>
+                    <p style={{ fontFamily:"'Lora',serif", fontSize:".855rem", color:C.dim, lineHeight:1.8, marginBottom:20 }}>{p.excerpt}</p>
+                    <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+                      <span className="sl" style={{ color:C.gold, fontFamily:"'Inter',sans-serif", fontSize:".7rem" }}>Read →</span>
+                      <span style={{ color:C.deep, fontFamily:"'Inter',sans-serif", fontSize:".67rem" }}>{p.readTime}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ABOUT */}
+          <section id="about" style={{ padding:"100px 52px", background:C.bgAlt }}>
+            <div style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"1fr 1fr", gap:"76px", alignItems:"start" }}>
+              <div>
+                <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".68rem", letterSpacing:".22em", textTransform:"uppercase", color:C.gold, marginBottom:10 }}>The Author</div>
+                <h2 style={{ fontFamily:"'Playfair Display',serif", fontSize:"clamp(1.8rem,4vw,2.8rem)", fontWeight:700, color:C.text, marginBottom:30, lineHeight:1.18 }}>About Eleanor</h2>
+                {BIO.map((para, i) => <p key={i} style={{ fontFamily:"'Lora',serif", fontSize:".925rem", lineHeight:1.9, color:C.muted, marginBottom:18 }}>{para}</p>)}
+                <div style={{ marginTop:34, paddingTop:30, borderTop:`1px solid ${C.border}` }}>
+                  <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".62rem", letterSpacing:".18em", textTransform:"uppercase", color:C.dim, marginBottom:18 }}>Recognition</div>
+                  {AWARDS.map((a, i) => (
+                    <div key={i} style={{ display:"flex", gap:14, marginBottom:14, alignItems:"flex-start" }}>
+                      <div style={{ width:5, height:5, borderRadius:"50%", background:C.gold, marginTop:8, flexShrink:0 }} />
+                      <div style={{ fontFamily:"'Lora',serif", fontSize:".875rem", color:C.muted, lineHeight:1.65 }}>{a}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div style={{ width:"100%", paddingBottom:"118%", background:`linear-gradient(160deg, ${C.card} 0%, ${C.bg} 100%)`, border:`1px solid ${C.border}`, borderRadius:3, position:"relative", overflow:"hidden" }}>
+                  <div style={{ position:"absolute", top:22, left:22, width:42, height:42, borderTop:"1px solid rgba(201,160,80,.28)", borderLeft:"1px solid rgba(201,160,80,.28)" }} />
+                  <div style={{ position:"absolute", bottom:22, right:22, width:42, height:42, borderBottom:"1px solid rgba(201,160,80,.28)", borderRight:"1px solid rgba(201,160,80,.28)" }} />
+                  <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:14 }}>
+                    <div style={{ fontFamily:"'Playfair Display',serif", fontSize:"4.5rem", color:"rgba(201,160,80,.07)", lineHeight:1 }}>EV</div>
+                    <div style={{ fontFamily:"'Lora',serif", fontSize:".76rem", color:C.deep, fontStyle:"italic", textAlign:"center", lineHeight:2 }}>Author photo</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* CONTACT */}
+          <section id="contact" style={{ padding:"100px 52px", background:C.bg, borderTop:`1px solid ${C.border}` }}>
+            <div style={{ maxWidth:540, margin:"0 auto", textAlign:"center" }}>
+              <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".68rem", letterSpacing:".22em", textTransform:"uppercase", color:C.gold, marginBottom:10 }}>Stay in Touch</div>
+              <h2 style={{ fontFamily:"'Playfair Display',serif", fontSize:"clamp(2rem,4vw,2.8rem)", fontWeight:700, color:C.text, marginBottom:14 }}>Letters from the Archive</h2>
+              <p style={{ fontFamily:"'Lora',serif", fontSize:".925rem", color:C.muted, lineHeight:1.9, marginBottom:44 }}>
+                New releases, dispatches from the writing desk, and occasional notes from the cities I'm getting lost in. A few times a year. No noise.
+              </p>
+              <div style={{ display:"flex", maxWidth:420, margin:"0 auto 50px" }}>
+                <input type="email" placeholder="your@email.com" style={{ flex:1, padding:"13px 18px", background:C.card, border:`1px solid ${C.border}`, borderRight:"none", color:C.text, fontFamily:"'Lora',serif", fontSize:".9rem", borderRadius:"2px 0 0 2px", transition:"border-color .2s" }} />
+                <button className="btn-g" style={{ padding:"13px 22px", borderRadius:"0 2px 2px 0", fontSize:".7rem" }}>Subscribe</button>
+              </div>
+              <div style={{ display:"flex", justifyContent:"center", gap:32, flexWrap:"wrap" }}>
+                {["Twitter/X","Goodreads","Instagram","Substack"].map(s => (
+                  <span key={s} className="sl" style={{ fontFamily:"'Inter',sans-serif", fontSize:".68rem", letterSpacing:".1em", textTransform:"uppercase", color:C.deep }}>{s}</span>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* FOOTER */}
+          <footer style={{ padding:"26px 52px", background:"#040408", borderTop:`1px solid ${C.border}`, display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:12 }}>
+            <div style={{ fontFamily:"'Playfair Display',serif", fontSize:".95rem", color:C.deep }}>Eleanor Vane</div>
+            <div style={{ fontFamily:"'Inter',sans-serif", fontSize:".66rem", color:"#222234", letterSpacing:".04em" }}>© 2025 Eleanor Vane. All rights reserved.</div>
+            <div style={{ display:"flex", gap:24 }}>
+              {["Privacy","Press","Contact"].map(l => <span key={l} className="sl" style={{ fontFamily:"'Inter',sans-serif", fontSize:".66rem", color:C.deep }}>{l}</span>)}
+            </div>
+          </footer>
+        </div>
+      );
+    }
